@@ -1,8 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('mounts the game with its default range', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  const track = screen.getByRole('progressbar');
+  expect(track).toHaveAttribute('aria-valuemin', '0');
+  expect(track).toHaveAttribute('aria-valuemax', '10');
+  expect(
+    screen.getByRole('heading', { name: 'Hit the Target' })
+  ).toBeInTheDocument();
 });

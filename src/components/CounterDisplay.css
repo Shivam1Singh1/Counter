@@ -1,0 +1,64 @@
+.display {
+  margin-top: clamp(1rem, 4vw, 1.5rem);
+}
+
+.display__value {
+  margin: 0 0 clamp(0.75rem, 3vw, 1rem);
+  font-size: clamp(3.5rem, 22vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.display__value--solved {
+  color: var(--success);
+  transform: scale(1.06);
+}
+
+.display__track {
+  position: relative;
+  height: 8px;
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.display__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.display__marker {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  background: var(--success);
+  border-radius: 2px;
+  transform: translateY(-50%);
+  transition: left 0.25s ease;
+}
+
+.display__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display__value,
+  .display__fill,
+  .display__marker {
+    transition: none;
+  }
+}

@@ -1,0 +1,175 @@
+.game {
+  width: 100%;
+  max-width: 24rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.game__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.game__title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.game__round {
+  margin: 0;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Stats ------------------------------------------------------------------ */
+
+.game__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin: clamp(1rem, 4vw, 1.25rem) 0 0;
+}
+
+.stat {
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  background: var(--raised);
+  border-radius: 12px;
+}
+
+.stat dt {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat__value {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__value--target {
+  color: var(--success);
+}
+
+/* Controls --------------------------------------------------------------- */
+
+.game__controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: clamp(1.25rem, 5vw, 1.5rem);
+}
+
+.game__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.game__actions .button {
+  flex: 1;
+}
+
+.button {
+  padding: 0.8rem 0.5rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: filter 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
+}
+
+.button--ghost {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.button--primary {
+  background: var(--success);
+  color: #06281d;
+}
+
+.button:hover:not([aria-disabled="true"]) {
+  filter: brightness(1.12);
+}
+
+.button:active:not([aria-disabled="true"]) {
+  transform: scale(0.96);
+}
+
+/* aria-disabled keeps the button focusable, so it must still *look* inert. */
+.button[aria-disabled="true"] {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+.game__status {
+  margin: clamp(1rem, 4vw, 1.25rem) 0 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+.game__status--solved {
+  color: var(--success);
+}
+
+.game__hint,
+.game__best {
+  margin: 0.5rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+
+.game__best {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+@media (max-width: 23rem) {
+  .game__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
